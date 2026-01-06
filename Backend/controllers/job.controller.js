@@ -16,7 +16,7 @@ export const postJob = async (req, res) => {
         const job = await Job.create({
             title,
             description,
-            requirements: requirements.split(","),
+            requirements: requirements.split(",").map(r => r.trim()),
             salary: Number(salary),
             location,
             jobType,
@@ -40,22 +40,17 @@ export const postJob = async (req, res) => {
 export const getAllJobs = async (req, res) => {
     try {
         const keyword = req.query.keyword || "";
+
         const query = {
             $or: [
                 { title: { $regex: keyword, $options: "i" } },
-                { description: { $regex: keyword, $options: "i" } },
+                { description: { $regex: keyword, $options: "i" } }
             ]
         };
 
-        const jobs = await Job.find(query).populate({
-            path:"company"
-        }).sort({createdAt:-1});
-        if (!jobs || jobs.length === 0) {
-            return res.status(404).json({
-                message: "No jobs found 🔍",
-                success: false
-            });
-        }
+        const jobs = await Job.find(query)
+            .populate("company")
+            .sort({ createdAt: -1 });
 
         return res.status(200).json({
             jobs,
@@ -64,8 +59,10 @@ export const getAllJobs = async (req, res) => {
 
     } catch (error) {
         console.log(error);
+        res.status(500).json({ success: false });
     }
 };
+
 
 // Get job by ID (for students)
 export const getJobById = async (req, res) => {
@@ -89,26 +86,88 @@ export const getJobById = async (req, res) => {
 export const getAdminJobs = async (req, res) => {
     try {
         const adminId = req.id;
-        const jobs = await Job.find({ created_by: adminId }).populate({
-            path:'company',
-            createdAt:-1
-        });
 
-        if (!jobs || jobs.length === 0) {
-            return res.status(404).json({
-                message: "No jobs found for this admin 🏢",
-                success: false
-            });
-        }
+        const jobs = await Job.find({ created_by: adminId })
+            .populate("company")
+            .sort({ createdAt: -1 });
 
         return res.status(200).json({
             jobs,
             success: true
         });
+
     } catch (error) {
         console.log(error);
+        res.status(500).json({ success: false });
     }
 };
+
+export const deleteJob = async (req, res) => {
+    try {
+        const jobId = req.params.id;
+
+        const job = await Job.findById(jobId);
+
+        if (!job) {
+            return res.status(404).json({
+                success: false,
+                message: "Job not found"
+            });
+        }
+
+        // OPTIONAL: recruiter ownership check
+        // if (job.createdBy.toString() !== req.userId) {
+        //     return res.status(403).json({
+        //         success: false,
+        //         message: "You are not authorized to delete this job"
+        //     });
+        // }
+
+        await Job.findByIdAndDelete(jobId);
+
+        return res.status(200).json({
+            success: true,
+            message: "Job deleted successfully"
+        });
+
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
+};
+
+export const updateJob = async (req, res) => {
+    try {
+        const job = await Job.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            { new: true }
+        );
+
+        if (!job) {
+            return res.status(404).json({
+                success: false,
+                message: "Job not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Job updated successfully",
+            job
+        });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
+};
+
 
 
 

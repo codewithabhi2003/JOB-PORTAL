@@ -63,55 +63,115 @@ const PostJob = () => {
     return (
         <div className="min-h-screen bg-gray-50">
             <Navbar />
-            <div className='max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-8 mt-10'>
-                <h1 className='font-extrabold text-2xl text-gray-900 mb-6'>Post a New Job</h1>
+            <div className='max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-4 sm:p-6 lg:p-8 mt-6 sm:mt-10  sm:mx-auto'>
+                <h1 className='font-extrabold text-xl sm:text-2xl text-gray-900 mb-4 sm:mb-6'>
+                    Post a New Job
+                </h1>
+
                 <form onSubmit={submitHandler}>
-                    <div className="grid grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                         <div>
                             <Label>Title</Label>
-                            <Input type="text" name="title" value={input.title} onChange={changeEventHandler} className="border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500" />
+                            <Input
+                                type="text"
+                                name="title"
+                                value={input.title}
+                                onChange={changeEventHandler}
+                                className="border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500"
+                            />
                         </div>
+
                         <div>
                             <Label>Description</Label>
-                            <Input type="text" name="description" value={input.description} onChange={changeEventHandler} className="border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500" />
+                            <Input
+                                type="text"
+                                name="description"
+                                value={input.description}
+                                onChange={changeEventHandler}
+                                className="border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500"
+                            />
                         </div>
+
                         <div>
                             <Label>Requirements</Label>
-                            <Input type="text" name="requirements" value={input.requirements} onChange={changeEventHandler} className="border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500" />
+                            <Input
+                                type="text"
+                                name="requirements"
+                                value={input.requirements}
+                                onChange={changeEventHandler}
+                                className="border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500"
+                            />
                         </div>
+
                         <div>
                             <Label>Salary</Label>
-                            <Input type="text" name="salary" value={input.salary} onChange={changeEventHandler} className="border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500" />
+                            <Input
+                                type="text"
+                                name="salary"
+                                value={input.salary}
+                                onChange={changeEventHandler}
+                                className="border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500"
+                            />
                         </div>
+
                         <div>
                             <Label>Location</Label>
-                            <Input type="text" name="location" value={input.location} onChange={changeEventHandler} className="border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500" />
+                            <Input
+                                type="text"
+                                name="location"
+                                value={input.location}
+                                onChange={changeEventHandler}
+                                className="border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500"
+                            />
                         </div>
+
                         <div>
                             <Label>Job Type</Label>
-                            <Input type="text" name="jobType" value={input.jobType} onChange={changeEventHandler} className="border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500" />
+                            <Input
+                                type="text"
+                                name="jobType"
+                                value={input.jobType}
+                                onChange={changeEventHandler}
+                                className="border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500"
+                            />
                         </div>
+
                         <div>
                             <Label>Experience Level</Label>
-                            <Input type="text" name="experience" value={input.experience} onChange={changeEventHandler} className="border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500" />
+                            <Input
+                                type="text"
+                                name="experience"
+                                value={input.experience}
+                                onChange={changeEventHandler}
+                                className="border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500"
+                            />
                         </div>
+
                         <div>
                             <Label>No of Positions</Label>
-                            <Input type="number" name="position" value={input.position} onChange={changeEventHandler} className="border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500" />
+                            <Input
+                                type="number"
+                                name="position"
+                                value={input.position}
+                                onChange={changeEventHandler}
+                                className="border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500"
+                            />
                         </div>
+
                         {companies.length > 0 && (
-                            <div className='col-span-2'>
+                            <div className='col-span-1 sm:col-span-2'>
                                 <Label>Select a Company</Label>
                                 <Select onValueChange={selectChangeHandler}>
-                                    <SelectTrigger className="border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500">
+                                    <SelectTrigger className="border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500">
                                         <SelectValue placeholder="Select a Company" />
                                     </SelectTrigger>
                                     <SelectContent className="bg-white shadow-lg border border-gray-300 rounded-md focus:outline-none focus:ring-0">
-
-
                                         <SelectGroup>
                                             {companies.map((company) => (
-                                                <SelectItem key={company._id} value={company?.name?.toLowerCase()}>
+                                                <SelectItem
+                                                    key={company._id}
+                                                    value={company?.name?.toLowerCase()}
+                                                >
                                                     {company.name}
                                                 </SelectItem>
                                             ))}
@@ -121,19 +181,25 @@ const PostJob = () => {
                             </div>
                         )}
                     </div>
+
                     <div className='mt-6'>
                         {loading ? (
                             <Button className="w-full bg-gray-400 text-white py-3 rounded-lg flex items-center justify-center">
-                                <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Posting Job...
+                                <Loader2 className='mr-2 h-4 w-4 animate-spin' />
+                                Posting Job...
                             </Button>
                         ) : (
-                            <Button type="submit" className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
+                            <Button
+                                type="submit"
+                                className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+                            >
                                 Post Job
                             </Button>
                         )}
                     </div>
+
                     {companies.length === 0 && (
-                        <p className='text-xs text-red-600 font-bold text-center mt-3'>
+                        <p className='text-xs sm:text-sm text-red-600 font-bold text-center mt-3'>
                             Please register a company first before posting a job.
                         </p>
                     )}

@@ -20,6 +20,7 @@
     "@radix-ui/react-slot": "^1.1.2",
     "@react-pdf/renderer": "^4.3.0",
     "@reduxjs/toolkit": "^2.6.0",
+    "@studio-freight/lenis": "^1.0.42",
     "@tailwindcss/vite": "^4.0.9",
     "axios": "^1.8.1",
     "backend": "file:..",

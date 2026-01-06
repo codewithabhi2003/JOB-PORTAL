@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "nodemon backend/index.js",
     "build": "npm install && npm install --prefix Frontend && npm run build --prefix Frontend",
-    "start": "nodemon Backend/index.js"
+    "start": "node backend/index.js"
+    
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.0",

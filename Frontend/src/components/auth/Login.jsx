@@ -10,6 +10,13 @@ import { USER_API_END_POINT } from '@/utils/constant';
 import { useDispatch, useSelector } from 'react-redux';
 import { setloading, setUser } from '@/redux/authSlice';
 import { Loader2 } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select';
 
 const Login = () => {
   const [input, setInput] = useState({
@@ -17,8 +24,9 @@ const Login = () => {
     password: "",
     role: "",
   });
-  const { loading,user } = useSelector(store => store.auth);
-  const navigate = useNavigate(); // ✅ Correct way to use navigation
+
+  const { loading, user } = useSelector(store => store.auth);
+  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const changeEventHandler = (e) => {
@@ -29,7 +37,7 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      dispatch(setloading(true)); // ✅ Moved inside try-catch
+      dispatch(setloading(true));
 
       const res = await axios.post(`${USER_API_END_POINT}/login`, input, {
         headers: { "Content-Type": "application/json" },
@@ -39,70 +47,94 @@ const Login = () => {
       if (res.data.success) {
         toast.success(res.data.message);
         dispatch(setUser(res.data.user));
-        navigate("/"); // ✅ Correct way to navigate
+        navigate("/");
       }
     } catch (error) {
-      console.log(error);
       toast.error(error.response?.data?.message || "Something went wrong!");
     } finally {
-      dispatch(setloading(false)); // ✅ Moved inside try-catch
+      dispatch(setloading(false));
     }
-  }
-  
+  };
+
   useEffect(() =>{
     if (user){
       navigate("/"); 
     }
-  },[])
+  },[]);
 
   return (
     <div>
       <Navbar />
-      <div className="flex items-center justify-center mx-auto p-4">
-        <form onSubmit={submitHandler} className="w-full max-w-sm sm:max-w-md md:max-w-lg border border-gray-200 rounded-md p-4 my-10">
-          <h1 className="font-bold text-xl mb-5 text-center">Login</h1>
+      <div className="flex items-center justify-center mx-auto p-4 sm:p-6">
+        <form
+          onSubmit={submitHandler}
+          className="w-full max-w-sm sm:max-w-md md:max-w-lg border border-gray-200 rounded-md p-4 sm:p-6 my-6 sm:my-10"
+        >
+          <h1 className="font-bold text-lg sm:text-xl mb-4 sm:mb-5 text-center">
+            Login
+          </h1>
 
           {/* Email */}
           <div className="my-2">
-            <Label>Email:</Label>
-            <Input type="email" value={input.email} name="email" onChange={changeEventHandler} placeholder="Enter your email." className="border border-gray-300 rounded-md px-3 py-2 w-full focus:outline-none focus:ring-0 focus:border-blue-500" />
+            <Label>Email</Label>
+            <Input
+              type="email"
+              name="email"
+              value={input.email}
+              onChange={changeEventHandler}
+              placeholder="Enter your email"
+              className="border border-gray-300 rounded-md px-3 py-2 w-full focus:border-blue-500"
+            />
           </div>
 
           {/* Password */}
           <div className="my-2">
-            <Label>Password:</Label>
-            <Input type="password" value={input.password} name="password" onChange={changeEventHandler} placeholder="Enter your password." className="border border-gray-300 rounded-md px-3 py-2 w-full focus:outline-none focus:ring-0 focus:border-blue-500" />
+            <Label>Password</Label>
+            <Input
+              type="password"
+              name="password"
+              value={input.password}
+              onChange={changeEventHandler}
+              placeholder="Enter your password"
+              className="border border-gray-300 rounded-md px-3 py-2 w-full focus:border-blue-500"
+            />
           </div>
 
-          {/* Role Selection */}
+          {/* ✅ Role Dropdown */}
           <div className="my-4">
-            <Label>Role:</Label>
-            <div className="flex flex-wrap items-center gap-4">
-              <label className="flex items-center space-x-2">
-                <input type="radio" name="role" value="job-seeker" checked={input.role === 'job-seeker'} onChange={changeEventHandler} className="cursor-pointer" />
-                <span>Job-seeker</span>
-              </label>
-              <label className="flex items-center space-x-2">
-                <input type="radio" name="role" value="Recruiter" checked={input.role === 'Recruiter'} onChange={changeEventHandler} className="cursor-pointer" />
-                <span>Recruiter</span>
-              </label>
-            </div>
+            <Label>Role</Label>
+            <Select onValueChange={(value) => setInput({ ...input, role: value })}>
+              <SelectTrigger className="mt-1 bg-white border border-gray-300 rounded-md">
+                <SelectValue placeholder="Select your role" />
+              </SelectTrigger>
+              <SelectContent className="bg-white border border-gray-200 shadow-lg">
+                <SelectItem value="job-seeker">Job Seeker</SelectItem>
+                <SelectItem value="Recruiter">Recruiter</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Loader and Button */}
           {loading ? (
-            <Button className= "w-full my-4">
-              <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait
+            <Button className="w-full my-4 py-2">
+              <Loader2 className='mr-2 h-4 w-4 animate-spin' />
+              Please wait
             </Button>
           ) : (
-            <Button type="submit" className="cursor-pointer w-full my-4 text-white bg-black active:bg-gray-800">
+            <Button
+              type="submit"
+              className="w-full my-4 py-2 text-white bg-black active:bg-gray-800"
+            >
               Login
             </Button>
           )}
 
           {/* Signup Link */}
-          <span className="text-sm block text-center">
-            Don't have an account? <Link to="/Singup" className="text-blue-600">Signup</Link>
+          <span className="text-xs sm:text-sm block text-center">
+            Don't have an account?{" "}
+            <Link to="/Singup" className="text-blue-600">
+              Signup
+            </Link>
           </span>
         </form>
       </div>
@@ -110,5 +142,5 @@ const Login = () => {
   );
 };
 
-export default Login; 
+export default Login;
 

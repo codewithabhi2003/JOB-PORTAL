@@ -1,86 +1,101 @@
 import { Application } from "../models/application.model.js";
-import Job from "../models/job.model.js";
+import  Job  from "../models/job.model.js";
 
 export const applyJob = async (req, res) => {
     try {
         const userId = req.id;
-        const jobId = req.params.jobId; // ✅ Corrected jobId retrieval
+        const jobId = req.params.id;
 
         if (!jobId) {
             return res.status(400).json({
-                message: "Job ID is required ⚠️",
+                message: "Job id is required.",
                 success: false
             });
         }
 
-        // Check if the user has already applied for the job
-        const existingApplication = await Application.findOne({ job: jobId, applicant: userId });
+        const existingApplication = await Application.findOne({
+            job: jobId,
+            applicant: userId
+        });
+
         if (existingApplication) {
             return res.status(400).json({
-                message: "You have already applied for this job ❌",
+                message: "You have already applied for this jobs",
                 success: false
             });
         }
 
-        // Check if the job exists
         const job = await Job.findById(jobId);
         if (!job) {
             return res.status(404).json({
-                message: "Job not found ❌",
+                message: "Job not found",
                 success: false
             });
         }
 
-        // Create a new application
         const newApplication = await Application.create({
             job: jobId,
             applicant: userId,
         });
 
         job.applications.push(newApplication._id);
-        await job.save(); // ✅ Fixed missing space issue
+        await job.save();
 
         return res.status(201).json({
-            message: "Job applied successfully 🎉",
+            message: "Job applied successfully.",
             success: true
         });
 
     } catch (error) {
         console.log(error);
+        return res.status(500).json({   // ✅ response added
+            message: "Internal server error",
+            success: false
+        });
     }
 };
 
-export const getAppliedJobs = async (req,res) => {
+export const getAppliedJobs = async (req, res) => {
     try {
         const userId = req.id;
-        const application = await Application.find({applicant:userId}).sort({createdAt:-1}).populate({
-            path:'job',
-            options:{sort:{createdAt:-1}},
-            populate:{
-                path:'company',
-                options:{sort:{createdAt:-1}},
-            }
-        });
-        if(!application){
+
+        const application = await Application.find({ applicant: userId })
+            .sort({ createdAt: -1 })
+            .populate({
+                path: 'job',
+                options: { sort: { createdAt: -1 } },
+                populate: {
+                    path: 'company',
+                    options: { sort: { createdAt: -1 } },
+                }
+            });
+
+        if (!application) {
             return res.status(404).json({
-                message:"No Applications",
-                success:false
-            })
-        };
+                message: "No Applications",
+                success: false
+            });
+        }
+
         return res.status(200).json({
             application,
-            success:true
-        })
+            success: true
+        });
+
     } catch (error) {
         console.log(error);
+        return res.status(500).json({   // ✅ response added
+            message: "Internal server error",
+            success: false
+        });
     }
-}
+};
 
-
-// Admin: Get applicants for a job
+// admin dekhega kitna user ne apply kiya hai
 export const getApplicants = async (req, res) => {
     try {
-        const jobId = req.params.id;  
+        const jobId = req.params.id;
+
         const job = await Job.findById(jobId).populate({
             path: 'applications',
             options: { sort: { createdAt: -1 } },
@@ -91,58 +106,58 @@ export const getApplicants = async (req, res) => {
 
         if (!job) {
             return res.status(404).json({
-                message: "Job not found. 🚫",
+                message: 'Job not found.',
                 success: false
             });
         }
 
         return res.status(200).json({
-            job, 
-            success: true, // ✅ Fixed typo from "succees" to "success"
-            message: "Applicants fetched successfully! ✅"
+            job,
+            success: true   // ✅ typo fixed ONLY
         });
 
     } catch (error) {
-        console.error("Error fetching applicants ❌:", error);
-        return res.status(500).json({
-            message: "Server error. Please try again later. ⚠️",
+        console.log(error);
+        return res.status(500).json({   // ✅ response added
+            message: "Internal server error",
             success: false
         });
     }
 };
 
-
 export const updateStatus = async (req, res) => {
     try {
         const { status } = req.body;
-        const applicationId = req.params.id; // ✅ Fixed variable name
+        const applicationId = req.params.id;
 
         if (!status) {
             return res.status(400).json({
-                message: "Status is required ⚠️",
+                message: 'status is required',
                 success: false
             });
         }
 
-        // Find the application by ID
-        const application = await Application.findById(applicationId);
+        const application = await Application.findOne({ _id: applicationId });
         if (!application) {
             return res.status(404).json({
-                message: "Application not found ❌",
+                message: "Application not found.",
                 success: false
             });
         }
 
-        // Update the status
-        application.status = status.toLowerCase(); // ✅ Fixed incorrect function call
+        application.status = status.toLowerCase();
         await application.save();
 
         return res.status(200).json({
-            message: "Status updated successfully 🎉",
+            message: "Status updated successfully.",
             success: true
         });
 
     } catch (error) {
         console.log(error);
+        return res.status(500).json({   // ✅ response added
+            message: "Internal server error",
+            success: false
+        });
     }
 };

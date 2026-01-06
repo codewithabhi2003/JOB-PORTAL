@@ -17,18 +17,17 @@ const Companies = () => {
 
   useEffect(() => {
     dispatch(setSearchCompanyByText(input));
-
   },[input]);
 
   return (
     <div>
       <Navbar />
-      <div className='max-w-6xl mx-auto my-10'>
+      <div className='max-w-6xl mx-auto my-6 px-4 sm:px-6 lg:px-0'>
         {/* Align Search & Button to the right */}
-        <div className='flex justify-end my-5'>
-          <div className='flex items-center gap-4'>
+        <div className='flex justify-end my-4'>
+          <div className='flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto'>
             {/* Search Box */}
-            <div className='relative w-72'>
+            <div className='relative w-full sm:w-72'>
               <Search className='absolute left-3 top-2.5 text-gray-400 w-5 h-5' />
               <Input 
                 className='pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 w-full shadow-sm' 
@@ -39,7 +38,7 @@ const Companies = () => {
             {/* New Company Button */}
             <Button 
               onClick={() => navigate('/admin/companies/create')} 
-              className='bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center gap-2 shadow-md'
+              className='bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2 shadow-md w-full sm:w-auto'
             >
               <Plus className='w-5 h-5' />
               New Company
@@ -54,4 +53,3 @@ const Companies = () => {
 };
 
 export default Companies;
-

@@ -21,10 +21,14 @@ const CompanyCreate = () => {
             return;
         }
         try {
-            const res = await axios.post(`${COMPANY_API_END_POINT}/register`, { companyName }, {
-                headers: { 'Content-Type': 'application/json' },
-                withCredentials: true,
-            });
+            const res = await axios.post(
+                `${COMPANY_API_END_POINT}/register`,
+                { companyName },
+                {
+                    headers: { 'Content-Type': 'application/json' },
+                    withCredentials: true,
+                }
+            );
             if (res?.data?.success) {
                 dispatch(setSingleCompany(res.data.company));
                 toast.success(res.data.message);
@@ -39,24 +43,43 @@ const CompanyCreate = () => {
     return (
         <div className="min-h-screen bg-gray-50">
             <Navbar />
-            <div className='max-w-2xl mx-auto bg-white shadow-lg rounded-xl p-8 mt-10'>
-                <div className='mb-6'>
-                    <h1 className='font-extrabold text-3xl text-gray-900'>Create Your Company</h1>
-                    <p className='text-gray-600 mt-2'>Enter a unique name for your company. You can change it later if needed.</p>
+            <div className='max-w-2xl mx-auto bg-white shadow-lg rounded-xl p-4 sm:p-6 lg:p-8 mt-6 sm:mt-10  sm:mx-auto'>
+                <div className='mb-4 sm:mb-6'>
+                    <h1 className='font-extrabold text-2xl sm:text-3xl text-gray-900'>
+                        Create Your Company
+                    </h1>
+                    <p className='text-gray-600 mt-1 sm:mt-2 text-sm sm:text-base'>
+                        Enter a unique name for your company. You can change it later if needed.
+                    </p>
                 </div>
+
                 <div className='mb-4'>
-                    <Label className='text-gray-700 text-sm font-semibold'>Company Name</Label>
+                    <Label className='text-gray-700 text-sm font-semibold'>
+                        Company Name
+                    </Label>
                     <Input
                         type="text"
-                        className="w-full border border-gray-300 rounded-lg p-3 mt-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full border border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="JobHunt, Microsoft, etc."
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
                     />
                 </div>
-                <div className='flex items-center gap-4 mt-6'>
-                    <Button variant='outline' className="px-6 py-2 border-gray-500 hover:bg-gray-100" onClick={() => navigate('/admin/companies')}>Cancel</Button>
-                    <Button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700" onClick={registerNewCompany}>Continue</Button>
+
+                <div className='flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-6'>
+                    <Button
+                        variant='outline'
+                        className="w-full sm:w-auto px-6 py-2 border-gray-500 hover:bg-gray-100"
+                        onClick={() => navigate('/admin/companies')}
+                    >
+                        Cancel
+                    </Button>
+                    <Button
+                        className="w-full sm:w-auto px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                        onClick={registerNewCompany}
+                    >
+                        Continue
+                    </Button>
                 </div>
             </div>
         </div>

@@ -14,6 +14,7 @@ import AdminJobs from './components/admin/AdminJobs'
 import PostJob from './components/admin/PostJob'
 import Applicants from './components/admin/Applicants'
 import ProtectedRoute from './components/admin/ProtectedRoute'
+import UpdateJob from './components/admin/UpdateJob'
 
 
 
@@ -78,7 +79,14 @@ const appRouter = createBrowserRouter([
     path:"/admin/jobs/:id/applicants",
     element:<ProtectedRoute><Applicants/></ProtectedRoute>
   },
-  
+  {
+  path: "/admin/jobs/edit/:id",
+  element: (
+    <ProtectedRoute>
+      <UpdateJob/>
+    </ProtectedRoute>
+  ),
+}
   
   
 

@@ -78,44 +78,98 @@ const CompanySetup = () => {
     return (
         <div className="min-h-screen bg-gray-50">
             <Navbar />
-            <div className='max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-8 mt-10'>
+            <div className='max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-4 sm:p-6 lg:p-8 mt-6 sm:mt-10  sm:mx-auto'>
                 <form onSubmit={submitHandler}>
-                    <div className='flex items-center gap-5 pb-6 border-b'>
-                        <Button onClick={() => navigate("/admin/companies")} className='flex items-center gap-2 text-gray-600 hover:text-black'>
+                    <div className='flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 pb-4 sm:pb-6 border-b'>
+                        <Button
+                            onClick={() => navigate("/admin/companies")}
+                            className='flex items-center gap-2 text-gray-600 hover:text-black'
+                        >
                             <ArrowLeft />
                             <span>Back</span>
                         </Button>
-                        <h1 className='font-extrabold text-2xl text-gray-900'>Company Setup</h1>
+                        <h1 className='font-extrabold text-xl sm:text-2xl text-gray-900'>
+                            Company Setup
+                        </h1>
                     </div>
-                    <div className='grid grid-cols-2 gap-6 mt-6'>
+
+                    <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mt-4 sm:mt-6'>
                         <div>
-                            <Label className='text-gray-700 font-semibold'>Company Name</Label>
-                            <Input type="text" name="name" value={input.name} onChange={changeEventHandler} className='border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500' />
+                            <Label className='text-gray-700 font-semibold'>
+                                Company Name
+                            </Label>
+                            <Input
+                                type="text"
+                                name="name"
+                                value={input.name}
+                                onChange={changeEventHandler}
+                                className='border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500'
+                            />
                         </div>
+
                         <div>
-                            <Label className='text-gray-700 font-semibold'>Description</Label>
-                            <Input type="text" name="description" value={input.description} onChange={changeEventHandler} className='border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500' />
+                            <Label className='text-gray-700 font-semibold'>
+                                Description
+                            </Label>
+                            <Input
+                                type="text"
+                                name="description"
+                                value={input.description}
+                                onChange={changeEventHandler}
+                                className='border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500'
+                            />
                         </div>
+
                         <div>
-                            <Label className='text-gray-700 font-semibold'>Website</Label>
-                            <Input type="text" name="website" value={input.website} onChange={changeEventHandler} className='border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500' />
+                            <Label className='text-gray-700 font-semibold'>
+                                Website
+                            </Label>
+                            <Input
+                                type="text"
+                                name="website"
+                                value={input.website}
+                                onChange={changeEventHandler}
+                                className='border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500'
+                            />
                         </div>
+
                         <div>
-                            <Label className='text-gray-700 font-semibold'>Location</Label>
-                            <Input type="text" name="location" value={input.location} onChange={changeEventHandler} className='border-gray-300 rounded-lg p-3 mt-1 focus:ring-2 focus:ring-blue-500' />
+                            <Label className='text-gray-700 font-semibold'>
+                                Location
+                            </Label>
+                            <Input
+                                type="text"
+                                name="location"
+                                value={input.location}
+                                onChange={changeEventHandler}
+                                className='border-gray-300 rounded-lg p-2.5 sm:p-3 mt-1 focus:ring-2 focus:ring-blue-500'
+                            />
                         </div>
-                        <div className='col-span-2'>
-                            <Label className='text-gray-700 font-semibold'>Company Logo</Label>
-                            <Input type="file" accept="image/*" onChange={changeFileHandler} className='border-gray-300 rounded-lg p-2 mt-1' />
+
+                        <div className='col-span-1 sm:col-span-2'>
+                            <Label className='text-gray-700 font-semibold'>
+                                Company Logo
+                            </Label>
+                            <Input
+                                type="file"
+                                accept="image/*"
+                                onChange={changeFileHandler}
+                                className='border-gray-300 rounded-lg p-2 mt-1'
+                            />
                         </div>
                     </div>
+
                     <div className='mt-6'>
                         {loading ? (
                             <Button className="w-full bg-gray-400 text-white py-3 rounded-lg flex items-center justify-center">
-                                <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait
+                                <Loader2 className='mr-2 h-4 w-4 animate-spin' />
+                                Please wait
                             </Button>
                         ) : (
-                            <Button type="submit" className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
+                            <Button
+                                type="submit"
+                                className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+                            >
                                 Update
                             </Button>
                         )}

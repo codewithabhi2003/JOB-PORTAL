@@ -10,6 +10,13 @@ import axios from 'axios';
 import { useDispatch, useSelector } from 'react-redux';
 import { setloading } from '@/redux/authSlice';
 import { Loader2 } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select';
 
 const Signup = () => {
   const [input, setInput] = useState({
@@ -21,7 +28,7 @@ const Signup = () => {
     file: ""
   });
 
-  const { loading, user } = useSelector(store => store.auth); // ✅ Get `loading` from Redux state
+  const { loading, user } = useSelector(store => store.auth);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -46,12 +53,10 @@ const Signup = () => {
     }
 
     try {
-      dispatch(setloading(true)); // ✅ Set loading to true
+      dispatch(setloading(true));
 
       const res = await axios.post(`${USER_API_END_POINT}/register`, formData, {
-        headers: {
-          "Content-Type": "multipart/form-data"
-        },
+        headers: { "Content-Type": "multipart/form-data" },
         withCredentials: true
       });
 
@@ -60,78 +65,91 @@ const Signup = () => {
         navigate("/login");
       }
     } catch (error) {
-      console.log(error);
       toast.error(error.response?.data?.message || "Something went wrong!");
     } finally {
-      dispatch(setloading(false)); // ✅ Ensure loading is set to false after request
+      dispatch(setloading(false));
     }
   };
 
-   useEffect(() =>{
-      if (user){
-        navigate("/"); 
-      }
-    },[])
+  useEffect(() =>{
+    if (user){
+      navigate("/"); 
+    }
+  },[]);
 
   return (
     <div>
       <Navbar />
-      <div className="flex items-center justify-center max-w-7xl mx-auto">
-        <form onSubmit={submitHandler} className="w-1/2 border border-gray-200 rounded-md p-4 my-10">
-          <h1 className="font-bold text-xl mb-5">Sign Up</h1>
+      <div className="flex items-center justify-center max-w-7xl mx-auto px-4 sm:px-6">
+        <form
+          onSubmit={submitHandler}
+          className="w-full sm:w-3/4 md:w-1/2 lg:w-1/3 border border-gray-200 rounded-md p-4 sm:p-6 my-6 sm:my-10"
+        >
+          <h1 className="font-bold text-lg sm:text-xl mb-4 sm:mb-5 text-center">
+            Sign Up
+          </h1>
 
           <div className="my-2">
-            <Label>Full Name:</Label>
-            <Input type="text" value={input.fullname} name="fullname" onChange={changeEventHandler} placeholder="Enter your full name." />
-          </div>
-
-          <div className="my-2">
-            <Label>Email:</Label>
-            <Input type="email" value={input.email} name="email" onChange={changeEventHandler} placeholder="Enter your email." />
-          </div>
-
-          <div className="my-2">
-            <Label>Phone Number:</Label>
-            <Input type="text" value={input.phone} name="phone" onChange={changeEventHandler} placeholder="Enter your phone number." />
+            <Label>Full Name</Label>
+            <Input name="fullname" value={input.fullname} onChange={changeEventHandler} />
           </div>
 
           <div className="my-2">
-            <Label>Password:</Label>
-            <Input type="password" value={input.password} name="password" onChange={changeEventHandler} placeholder="Enter your password." />
+            <Label>Email</Label>
+            <Input name="email" type="email" value={input.email} onChange={changeEventHandler} />
           </div>
 
-          <div className="flex items-center justify-between mt-4 flex-wrap gap-4">
-            <div className="flex items-center space-x-4">
-              <Label>Role:</Label>
-              <label className="flex items-center space-x-2">
-                <input type="radio" name="role" value="job-seeker" checked={input.role === 'job-seeker'} onChange={changeEventHandler} />
-                <span>Job-seeker</span>
-              </label>
-              <label className="flex items-center space-x-2">
-                <input type="radio" name="role" value="Recruiter" checked={input.role === 'Recruiter'} onChange={changeEventHandler} />
-                <span>Recruiter</span>
-              </label>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <Label>Profile:</Label>
-              <input accept="image/*" type="file" onChange={changeFileHandler} className="cursor-pointer border border-gray-300 rounded-md px-3 py-2 w-full sm:w-auto" />
-            </div>
+          <div className="my-2">
+            <Label>Phone Number</Label>
+            <Input name="phone" value={input.phone} onChange={changeEventHandler} />
           </div>
 
-          {/* ✅ Fixed loading logic */}
+          <div className="my-2">
+            <Label>Password</Label>
+            <Input name="password" type="password" value={input.password} onChange={changeEventHandler} />
+          </div>
+
+          {/* ✅ Role Dropdown */}
+          <div className="my-4">
+            <Label>Role</Label>
+            <Select onValueChange={(value) => setInput({ ...input, role: value })}>
+              <SelectTrigger className="mt-1">
+                <SelectValue placeholder="Select your role" />
+              </SelectTrigger>
+             <SelectContent className="bg-white border border-gray-200 shadow-lg">
+  <SelectItem value="job-seeker">Job Seeker</SelectItem>
+  <SelectItem value="Recruiter">Recruiter</SelectItem>
+</SelectContent>
+
+            </Select>
+          </div>
+
+          <div className="my-4">
+            <Label>Profile Photo</Label>
+            <input
+              accept="image/*"
+              type="file"
+              onChange={changeFileHandler}
+              className="cursor-pointer border border-gray-300 rounded-md px-3 py-2 w-full"
+            />
+          </div>
+
           {loading ? (
-            <Button className="w-full my-4">
-              <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait
+            <Button className="w-full my-4 py-2">
+              <Loader2 className='mr-2 h-4 w-4 animate-spin' />
+              Please wait
             </Button>
           ) : (
-            <Button type="submit" className="cursor-pointer w-full my-4 text-white bg-black active:bg-gray-800">
+            <Button type="submit" className="w-full my-4 py-2 text-white bg-black">
               Signup
             </Button>
           )}
 
-          <span className="text-sm block text-center">
-            Already have an account? <Link to="/login" className="text-blue-600">Login</Link>
+          <span className="text-xs sm:text-sm block text-center">
+            Already have an account?{" "}
+            <Link to="/login" className="text-blue-600">
+              Login
+            </Link>
           </span>
         </form>
       </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription  } from './ui/dialog'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog'
 import { Label } from './ui/label'
 import { Input } from './ui/input'
 import { Button } from './ui/button'
@@ -57,7 +57,6 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
         setOpen(false);
       }
     } catch (error) {
-      console.log(error);
       toast.error(error.response?.data?.message || "An error occurred");
     } finally {
       setLoading(false);
@@ -66,52 +65,86 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[500px] bg-white shadow-lg rounded-lg border border-gray-300 p-6">
+      <DialogContent className="w-[95%] sm:max-w-[500px] bg-white shadow-lg rounded-lg border border-gray-300 p-4 sm:p-6">
+        
         <DialogHeader className="flex justify-between items-center">
           <div>
-            <DialogTitle className="text-lg font-semibold text-gray-800">Update Profile</DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
-             
-            </DialogDescription>
+            <DialogTitle className="text-base sm:text-lg font-semibold text-gray-800">
+              Update Profile
+            </DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm text-gray-500" />
           </div>
-          <button onClick={() => setOpen(false)} className="text-gray-500 hover:text-gray-700">
-             {/* Add an icon here if needed */}
+          <button
+            onClick={() => setOpen(false)}
+            className="text-gray-500 hover:text-gray-700 text-sm"
+          >
           </button>
         </DialogHeader>
+
         <form onSubmit={submitHandler}>
-          <div className='grid gap-5 py-4'>
-            <div className='grid grid-cols-4 items-center gap-4'>
-              <Label htmlFor="fullname" className="text-right text-gray-700 font-medium">Name</Label>
-              <Input id="fullname" name="fullname" type="text" value={input.fullname} onChange={changeEventHandler} className="col-span-3" />
+          <div className='grid gap-4 sm:gap-5 py-3 sm:py-4'>
+            
+            <div className='grid grid-cols-1 sm:grid-cols-4 items-center gap-2 sm:gap-4'>
+              <Label htmlFor="fullname" className="sm:text-right text-gray-700 font-medium">
+                Name
+              </Label>
+              <Input id="fullname" name="fullname" type="text" value={input.fullname} onChange={changeEventHandler} className="sm:col-span-3" />
             </div>
-            <div className='grid grid-cols-4 items-center gap-4'>
-              <Label htmlFor="email" className="text-right text-gray-700 font-medium">Email</Label>
-              <Input id="email" name="email" type="email" value={input.email} onChange={changeEventHandler} className="col-span-3" />
+
+            <div className='grid grid-cols-1 sm:grid-cols-4 items-center gap-2 sm:gap-4'>
+              <Label htmlFor="email" className="sm:text-right text-gray-700 font-medium">
+                Email
+              </Label>
+              <Input id="email" name="email" type="email" value={input.email} onChange={changeEventHandler} className="sm:col-span-3" />
             </div>
-            <div className='grid grid-cols-4 items-center gap-4'>
-              <Label htmlFor="phoneNumber" className="text-right text-gray-700 font-medium">Number</Label>
-              <Input id="phoneNumber" name="phoneNumber" value={input.phoneNumber} onChange={changeEventHandler} className="col-span-3" />
+
+            <div className='grid grid-cols-1 sm:grid-cols-4 items-center gap-2 sm:gap-4'>
+              <Label htmlFor="phoneNumber" className="sm:text-right text-gray-700 font-medium">
+                Number
+              </Label>
+              <Input id="phoneNumber" name="phoneNumber" value={input.phoneNumber} onChange={changeEventHandler} className="sm:col-span-3" />
             </div>
-            <div className='grid grid-cols-4 items-center gap-4'>
-              <Label htmlFor="bio" className="text-right text-gray-700 font-medium">Bio</Label>
-              <Input id="bio" name="bio" value={input.bio} onChange={changeEventHandler} className="col-span-3" />
+
+            <div className='grid grid-cols-1 sm:grid-cols-4 items-center gap-2 sm:gap-4'>
+              <Label htmlFor="bio" className="sm:text-right text-gray-700 font-medium">
+                Bio
+              </Label>
+              <Input id="bio" name="bio" value={input.bio} onChange={changeEventHandler} className="sm:col-span-3" />
             </div>
-            <div className='grid grid-cols-4 items-center gap-4'>
-              <Label htmlFor="skills" className="text-right text-gray-700 font-medium">Skills</Label>
-              <Input id="skills" name="skills" value={input.skills} onChange={changeEventHandler} className="col-span-3" />
+
+            <div className='grid grid-cols-1 sm:grid-cols-4 items-center gap-2 sm:gap-4'>
+              <Label htmlFor="skills" className="sm:text-right text-gray-700 font-medium">
+                Skills
+              </Label>
+              <Input id="skills" name="skills" value={input.skills} onChange={changeEventHandler} className="sm:col-span-3" />
             </div>
-            <div className='grid grid-cols-4 items-center gap-4'>
-              <Label htmlFor="file" className="text-right text-gray-700 font-medium">Resume</Label>
-              <Input id="file" name="file" type="file" accept="application/pdf" onChange={fileChangeHandler} className="col-span-3 text-gray-600" />
+
+            <div className='grid grid-cols-1 sm:grid-cols-4 items-center gap-2 sm:gap-4'>
+              <Label htmlFor="file" className="sm:text-right text-gray-700 font-medium">
+                Resume
+              </Label>
+              <Input
+                id="file"
+                name="file"
+                type="file"
+                accept="application/pdf"
+                onChange={fileChangeHandler}
+                className="sm:col-span-3 text-gray-600 text-sm"
+              />
             </div>
+
           </div>
+
           <DialogFooter>
             {loading ? (
-              <Button className="w-full my-4 bg-blue-500 text-white font-semibold py-2 px-4 rounded-md">
+              <Button className="w-full my-3 sm:my-4 bg-blue-500 text-white font-semibold py-2 rounded-md">
                 <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait
               </Button>
             ) : (
-              <Button type="submit" className="w-full my-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md transition duration-300">
+              <Button
+                type="submit"
+                className="w-full my-3 sm:my-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-md transition duration-300"
+              >
                 Update
               </Button>
             )}
@@ -123,4 +156,3 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
 }
 
 export default UpdateProfileDialog;
-
